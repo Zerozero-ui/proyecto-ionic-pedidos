@@ -1,0 +1,49 @@
+<!--Encabezado superior de la página.
+  Aquí normalmente se coloca el título o acciones principales.-->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Listado de Pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Contenido principal desplazable de la página.
+  ion-padding agrega espacio interno automáticamente.-->
+<ion-content class="ion-padding">
+  <p>Pedidos: {{ pedidos.length }}</p>
+  <!-- Lista que contendrá todos los pedidos. -->
+  <ion-list>
+
+    <!--
+      *ngFor recorre el arreglo "pedidos"
+      y genera un ion-item por cada elemento.
+    -->
+    <ion-item
+      *ngFor="let pedido of pedidos"
+      detail="true"
+      [routerLink]="['/pedido-detalle', pedido.id]"
+    >
+
+      <!-- ion-label contiene el texto principal del item. -->
+      <ion-label>
+
+        <!-- Número y cliente -->
+        <h2>Pedido #{{ pedido.numero }} — {{ pedido.cliente }}</h2>
+
+        <!-- Información secundaria -->
+        <p>
+          Estado: {{ pedido.estado }} |
+          Fecha: {{ pedido.fecha }}
+        </p>
+
+      </ion-label>
+
+      <!-- Información adicional alineada a la derecha. -->
+      <ion-note slot="end">
+        ${{ pedido.total }}
+      </ion-note>
+
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>
